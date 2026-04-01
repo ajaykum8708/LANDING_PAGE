@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bca student</title>
+  <link rel="stylesheet" href="ajay.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>Taskk</h1>
+          <p>Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a class="active" href="#">Students</a>
+        <a href="#">Customers</a>
+        <a href="#">Courses</a>
+        <a href="#">To-Do List</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#">Settings</a>
+        <a href="#" class="logout">Log out</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="crumb">Customers / Overview</p>
+          <h2>List of students</h2>
+        </div>
+
+        <div class="top-actions">
+          <input id="searchInput" type="text" placeholder="Search..." />
+          <button class="btn btn-outline" onclick="resetDemo()">Reset Demo</button>
+          <button class="btn btn-primary" onclick="openAddModal()">+ Add Student</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div class="table-card">
+          <div class="table-head">
+            <div>Name</div>
+            <div>Email</div>
+            <div>Phone</div>
+            <div>Class</div>
+            <div>Actions</div>
+          </div>
+          <div id="studentList" class="table-body"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-title">
+        <h3>Add New Student</h3>
+        <button class="close-x" onclick="hideModal()">×</button>
+      </div>
+
+      <div class="profile-row">
+        <div class="avatar-wrap">
+          <img id="previewPhoto" src="https://i.pravatar.cc/160?img=12" alt="Preview" />
+        </div>
+        <div class="photo-box">
+          <label for="photoInput" class="photo-label">Choose photo</label>
+          <input id="photoInput" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>Name</label>
+          <input id="name" type="text" placeholder="Enter name" />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="Enter email" />
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <input id="location" type="text" placeholder="Enter location" />
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          <input id="phone" type="text" placeholder="Enter phone number" />
+        </div>
+
+        <div class="field">
+          <label>Date of Birth</label>
+          <input id="dob" type="date" />
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <select id="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Class</label>
+          <select id="studentClass">
+            <option>BCA</option>
+            <option>BCA AI/ML</option>
+            <option>BSc CS</option>
+            <option>MCA</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Signature</label>
+          <canvas id="signaturePad" width="250" height="90"></canvas>
+          <div class="signature-actions">
+            <button class="btn btn-light" onclick="clearSignature()">Clear signature</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-light" onclick="hideModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveStudent()">Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="ajay.js"></script>
+</body>
+</html>
